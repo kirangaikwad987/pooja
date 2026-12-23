@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pooja ke liye</title>
+<meta name="claude:search" content="A locked letter page. A sealed envelope with a wax seal sits on a deep pink ground, and the letter inside opens only after the reader types the right password, the answer to a secret question. Once unlocked, the letter shows on a white paper card. Also called a password-protected message, secret note or locked love letter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:light-dark(#a8124a,#33091c);--g2:light-dark(#8a0c3b,#24060f);--paper:light-dark(#fff,#1d0f15);--ink:light-dark(#2a0f19,#f5e8ed);--soft:light-dark(#6b4553,#c9aab5);--gold:#f4a81d;--on:#fff4f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--g),var(--g2));background-attachment:fixed;color:var(--ink);font:17px/1.7 Lora,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{min-height:100svh;display:grid;place-items:center;padding:32px max(16px,5vw);color:var(--on);text-align:center}
+#lock[hidden]{display:none}
+#lock .wrap{width:min(440px,100%)}
+#env{width:min(300px,78vw);height:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 18px 18px rgba(40,0,15,.35))}
+#lock h1{font-size:clamp(30px,7vw,44px);color:#fff}
+#lock .sub{margin:6px 0 26px;opacity:.85;font-style:italic}
+#f{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:20px;text-align:left}
+#f label{display:block;font-weight:600;font-size:18px;margin-bottom:10px;color:#fff}
+#ans{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid transparent;background:#fff;color:#2a0f19;min-height:48px}
+#ans:focus-visible{outline:none;border-color:var(--gold)}
+#go{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--gold);color:#3a1600;font:600 17px Lora,Georgia,serif;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#go:disabled{opacity:.7;cursor:wait}
+#hint{margin:10px 0 0;font-size:14px;opacity:.8}
+#err{margin:10px 0 0;min-height:1.4em;font-size:15px;color:#ffe08a;font-weight:600}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+</style>
+<main id="lock">
+  <div class="wrap">
+    <svg id="env" viewBox="0 0 300 210" role="img" aria-label="Band lifafa, sone ki mohar ke saath">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#f3e3d3"/></linearGradient>
+        <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#efdcca"/></linearGradient>
+        <radialGradient id="seal" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffc94d"/><stop offset=".6" stop-color="#e8960f"/><stop offset="1" stop-color="#b36a00"/></radialGradient>
+      </defs>
+      <rect x="10" y="30" width="280" height="170" rx="12" fill="url(#body)"/>
+      <path d="M10 196 L150 112 L290 196 Z" fill="#ead4bf"/>
+      <path d="M10 42 L150 132 L290 42" fill="none" stroke="#e2cbb5" stroke-width="2"/>
+      <path d="M22 30 H278 Q290 30 286 40 L158 124 Q150 130 142 124 L14 40 Q10 30 22 30 Z" fill="url(#flap)"/>
+      <path d="M22 31 H278" stroke="#fff" stroke-width="2" opacity=".9"/>
+      <circle cx="150" cy="122" r="30" fill="url(#seal)"/>
+      <circle cx="150" cy="122" r="22" fill="none" stroke="#9a5a00" stroke-width="2" opacity=".55"/>
+      <path d="M150 108 c-6 6-14 9-14 16 a7 7 0 0 0 14 0 a7 7 0 0 0 14 0 c0-7-8-10-14-16z" fill="#a8124a" opacity=".9"/>
+      <ellipse cx="128" cy="110" rx="9" ry="5" fill="#fff" opacity=".35"/>
+    </svg>
+    <h1>Password daloge to ek raaj ki baat bataunga</h1>
+    <p class="sub">Yeh lifafa sirf sahi password se khulega.</p>
+    <form id="f" autocomplete="off">
+      <label for="ans" id="q">…</label>
+      <input id="ans" name="secret-answer" type="text" autocapitalize="off" spellcheck="false" placeholder="Password">
+      <button id="go" type="submit">Open</button>
+      <p id="hint"></p>
+      <p id="err" role="alert"></p>
+    </form>
+  </div>
+</main>
+
+<style>
+#letter{padding:clamp(20px,5vw,56px) max(16px,4vw);outline:none}
+#letter[hidden]{display:none}
+.card{width:min(680px,100%);margin:0 auto;background:var(--paper);border-radius:22px;padding:clamp(24px,6vw,56px);box-shadow:0 24px 60px rgba(30,0,10,.35);animation:rise .7s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.card h2{font-size:clamp(34px,7vw,50px);color:light-dark(#a8124a,#ff8fb4);margin-bottom:22px}
+#text p{margin:0 0 1.05em}
+#text p:last-child{font-weight:600;font-size:19px}
+.sign{margin:28px 0 0;font:24px "Rozha One",Georgia,serif;color:light-dark(#b36a00,var(--gold))}
+#close{display:block;margin:26px auto 0;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--on);font:15px Lora,Georgia,serif;cursor:pointer}
+#close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<article id="letter" tabindex="-1" hidden>
+  <div class="card">
+    <h2>Pooja,</h2>
+    <div id="text"></div>
+    <p class="sign">— Kiran</p>
+  </div>
+  <button id="close" type="button">Lifafa wapas band karo</button>
+</article>
+
+<script>
+{
+const D = {"question":"Password daalo","hint":"","iter":250000,"salt":"GFBq9+DZtAQTaSBFLPQmKw==","iv":"7yy8XXxPYLe/Bvpi","ct":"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"};
+const $ = id => document.getElementById(id);
+const norm = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const err = m => { $('err').textContent = m; };
+
+$('q').textContent = D.question;
+$('hint').textContent = D.hint;
+
+async function unlock(answer) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(answer)), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(D.salt), iterations: D.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(D.iv) }, key, b64(D.ct));
+  return new TextDecoder().decode(plain);
+}
+
+function show(t) {
+  $('text').replaceChildren(...t.trim().split(/\n\s*\n/).map(p => { const el = document.createElement('p'); el.textContent = p.trim(); return el; }));
+  $('lock').hidden = true;
+  $('letter').hidden = false;
+  window.scrollTo(0, 0);
+  $('letter').focus({ preventScroll: true });
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('ans').value;
+  if (!norm(v)) { err('Pehle password likho.'); return; }
+  if (!window.crypto || !crypto.subtle) { err('Yeh browser lifafa nahi khol pa raha. Chrome ya Safari mein kholo.'); return; }
+  $('go').disabled = true; $('go').textContent = 'Khul raha hai…'; err('');
+  try { show(await unlock(v)); }
+  catch {
+    err('Yeh password galat hai. Ek baar aur try karo!');
+    const f = $('f'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  }
+  finally { $('go').disabled = false; $('go').textContent = 'Open'; }
+});
+
+$('close').addEventListener('click', () => {
+  $('text').replaceChildren();
+  $('ans').value = '';
+  $('letter').hidden = true;
+  $('lock').hidden = false;
+  window.scrollTo(0, 0);
+});
+}
+</script>
+</body>
+</html>
